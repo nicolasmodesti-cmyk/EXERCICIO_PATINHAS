@@ -1,21 +1,11 @@
 <?php
 include "../infra/conexao.php";
 
-$id = $_GET['id'] ?? null;
+$id = $_GET["id"];
 
-if ($id) {
-    $sql = "DELETE FROM animais WHERE id = ?";
-    $stmt = $conn->prepare($sql);
-    
-    $stmt->bind_param("i", $id);
-    
-    if ($stmt->execute()) {
-        header("Location: listar.php?msg=sucesso");
-        exit();
-    } else {
-        echo "Erro " . $conn->error;
-    }
-} else {
-    echo "ID do animal não foi informado corretamente";
-}
+$stmt = $conexao->prepare("DELETE FROM animais WHERE id_animal=?");
+$stmt->bind_param("i", $id);
+$stmt->execute();
+
+
 ?>
